@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gran Final Liga De Casa Bantrab</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f5f5f5; padding:20px; }
+button { cursor:pointer; }
+#estadioPreview { background:white; border-radius:8px; }
+.zonaOption { padding:4px 0; }
+</style>
+</head>
+<body>
+
+<h1 class="text-3xl font-bold text-center mb-4">Gran Final Liga De Casa Bantrab<br><span style="color:red">Rincón</span> vs. <span style="color:yellow">Julia</span></h1>
+
+<button id="startBtn" style="padding:10px 20px; background:#1e40af; color:white; border:none; border-radius:6px; font-size:18px;">Comprar Boletos</button>
+
+<div id="loadingAnim" style="display:none; text-align:center; margin:15px 0; font-size:20px;">⏳ Cargando…</div>
+
+<div id="formContainer" style="display:none; background:white; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);">
+<h2>Formulario de Compra</h2>
+
+<form>
+
+<!-- Datos del comprador -->
+<div>
+<label><strong>Nombre del comprador:</strong></label><br>
+<input type="text" required style="width:100%; padding:8px; margin:5px 0;" />
+</div>
+
+<div>
+<label><strong>NIT / CF:</strong></label><br>
+<input type="text" required style="width:100%; padding:8px; margin:5px 0;" />
+</div>
+
+<!-- Zona y Estadio Preview -->
+<div>
+<label><strong>Selecciona tu zona:</strong></label><br>
+<select id="zonaSelect" style="padding:8px; width:100%; margin-top:5px;">
+<option value="popular">Popular - Q10</option>
+<option value="preferente">Preferente - Q20</option>
+<option value="vip">VIP - Q40</option>
+</select>
+</div>
+
+<!-- Vista previa del estadio -->
+<div id="estadioPreview" style="margin-top:15px; border:1px solid #ccc; padding:10px; width:250px; font-size:13px;">
+<strong style="font-size:14px;">Patio Stadium</strong><br><br>
+🟥 <strong>Popular</strong> — Izquierda y Fondo Sur<br>
+🟩 <strong>Cancha</strong> — Centro<br>
+🟦 <strong>Preferente</strong> — Derecha y Fondo Norte (abajo)<br>
+🟨 <strong>VIP</strong> — Fondo Norte (arriba)
+</div>
+
+<!-- Cantidad -->
+<div style="margin-top:15px;">
+<label><strong>Cantidad de boletos:</strong></label><br>
+<input type="number" min="1" value="1" style="width:100%; padding:8px;" />
+</div>
+
+<!-- Tipo de entrega -->
+<div style="margin-top:15px;">
+<label><strong>Tipo de entrega:</strong></label><br>
+<select id="entregaSelect" style="padding:8px; width:100%;">
+<option value="digital">Digital (PDF)</option>
+<option value="fisico">Físico</option>
+</select>
+</div>
+
+<div id="direccionBox" style="display:none; margin-top:10px;">
+<label><strong>Dirección para entrega física:</strong></label><br>
+<input type="text" style="width:100%; padding:8px;" />
+</div>
+
+<!-- Método de pago -->
+<div style="margin-top:15px;">
+<label><strong>Método de pago:</strong></label><br>
+<select style="padding:8px; width:100%;">
+<option value="efectivo">Efectivo</option>
+<option value="tarjeta">Tarjeta</option>
+</select>
+</div>
+
+<!-- Botón final -->
+<button type="submit" style="margin-top:20px; width:100%; padding:12px; background:#16a34a; color:white; border:none; border-radius:6px; font-size:18px;">Confirmar compra</button>
+
+</form>
+</div>
+
+<script>
+// Animación inicial
+const startBtn = document.getElementById('startBtn');
+const loading = document.getElementById('loadingAnim');
+const form = document.getElementById('formContainer');
+
+startBtn.onclick = () => {
+ startBtn.style.display = 'none';
+ loading.style.display = 'block';
+ setTimeout(() => {
+   loading.style.display = 'none';
+   form.style.display = 'block';
+ }, 900);
+};
+
+// Mostrar dirección si es físico
+const entregaSelect = document.getElementById('entregaSelect');
+const direccionBox = document.getElementById('direccionBox');
+
+entregaSelect.onchange = () => {
+ if (entregaSelect.value === 'fisico') direccionBox.style.display = 'block';
+ else direccionBox.style.display = 'none';
+};
+</script>
+
+</body>
+</html>
